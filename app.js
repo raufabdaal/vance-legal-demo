@@ -1,4 +1,6 @@
-console.log('CONFIG check:', typeof CONFIG, CONFIG?.OPENROUTER_API_KEY ? 'KEY PRESENT length:' + CONFIG.OPENROUTER_API_KEY.length : 'KEY MISSING')
+const isConfigDefined = typeof CONFIG !== 'undefined';
+console.log('CONFIG check:', isConfigDefined ? 'PRESENT' : 'MISSING (Check Vercel Env Vars)');
+
 /* ============================================================
    VANCE LEGAL — APP.JS
    All JS logic in clearly labelled sections:
