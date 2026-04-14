@@ -35,6 +35,7 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="hero">
+    <canvas id="heroDotsCanvas" class="hero__canvas"></canvas>
     <div class="hero__inner">
 
       <!-- Left column — headline, copy, buttons, stats -->
@@ -54,7 +55,11 @@
           <a href="#vera-chat" class="btn btn--primary" id="heroTalkToVera">Talk to Vera</a>
           <a href="#practice-areas" class="btn btn--secondary">Our Practice Areas</a>
         </div>
-
+        <!-- New floating elements for left column -->
+        <div class="hero__float-badge hero__float-badge--court">
+          <div class="hero__float-icon">🏛️</div>
+          <span class="hero__float-text">Board Certified</span>
+        </div>
         <div class="hero__stats anim-fade-up anim-delay-4">
           <div class="stat-pill stat-pill--tilted">
             <span class="stat-pill__number">2,847</span>
@@ -104,7 +109,29 @@
         <div class="hero__badge sticker-tilt-pos">
           ⚡ Responds in under 30 seconds
         </div>
+
+        <!-- Element A: Justice Scale Badge -->
+        <div class="hero__float-badge hero__float-badge--scale">
+          <div class="hero__float-icon">⚖</div>
+          <span class="hero__float-text">Trial Ready</span>
+        </div>
+
+
+
+        <!-- Element C: Attorney Trust Badge -->
+        <div class="hero__float-badge hero__float-badge--trust">
+          <div class="hero__float-stars">★★★★★</div>
+          <span class="hero__float-text">4.9 / 5.0 · 847 Reviews</span>
+        </div>
       </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero__scroll-indicator" id="heroScrollIndicator">
+      <span class="hero__scroll-label">scroll</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
     </div>
   </section>
 
@@ -116,7 +143,7 @@
 
       <div class="practice-grid">
         <!-- Featured card — Business Law (spans 2 cols) -->
-        <div class="practice-card practice-card--featured observe-fade">
+        <div class="practice-card practice-card--featured practice-card--business observe-fade">
           <h3 class="practice-card__title">Business Law</h3>
           <p class="practice-card__desc">
             From contract negotiation to full-scale M&A, we help businesses in Austin navigate risk, maintain compliance, and resolve disputes before they become crises. Our corporate counsel has guided over 400 businesses through complex transactions.
@@ -124,7 +151,7 @@
           <a href="#vera-chat" class="practice-card__link">Learn More <span class="arrow">→</span></a>
         </div>
 
-        <div class="practice-card observe-fade">
+        <div class="practice-card practice-card--injury observe-fade">
           <h3 class="practice-card__title">Personal Injury</h3>
           <p class="practice-card__desc">
             Vehicle accidents, workplace injuries, and medical negligence. We fight for maximum compensation — recovering over $47 million for our clients since 2020.
@@ -132,7 +159,7 @@
           <a href="#vera-chat" class="practice-card__link">Learn More <span class="arrow">→</span></a>
         </div>
 
-        <div class="practice-card observe-fade">
+        <div class="practice-card practice-card--family observe-fade">
           <h3 class="practice-card__title">Family Law</h3>
           <p class="practice-card__desc">
             Divorce, child custody, adoption, and prenuptial agreements handled with sensitivity and strategic precision by Dr. Alicia Osei and her dedicated team.
@@ -140,7 +167,7 @@
           <a href="#vera-chat" class="practice-card__link">Learn More <span class="arrow">→</span></a>
         </div>
 
-        <div class="practice-card observe-fade">
+        <div class="practice-card practice-card--realestate observe-fade">
           <h3 class="practice-card__title">Real Estate Law</h3>
           <p class="practice-card__desc">
             Property transactions, landlord-tenant disputes, and title issues. We protect your investment and ensure every deal closes cleanly.
@@ -148,7 +175,7 @@
           <a href="#vera-chat" class="practice-card__link">Learn More <span class="arrow">→</span></a>
         </div>
 
-        <div class="practice-card observe-fade">
+        <div class="practice-card practice-card--estate observe-fade">
           <h3 class="practice-card__title">Estate Planning</h3>
           <p class="practice-card__desc">
             Wills, trusts, probate, and asset protection. We help you secure your legacy and protect your family's future with comprehensive planning.
@@ -200,43 +227,13 @@
         </div>
 
         <!-- Right column — Live chatbot -->
-        <div class="chat observe-fade" id="chatContainer">
-          <!-- Chat header -->
-          <div class="chat__header">
-            <div class="chat__header-left">
-              <span class="chat__pulse-dot"></span>
-              <div>
-                <span class="chat__header-name">Vera</span>
-                <span class="chat__header-sub">Vance Legal AI</span>
-              </div>
-            </div>
-            <span class="chat__online-badge">Online</span>
-          </div>
-
-          <!-- Chat messages area -->
-          <div class="chat__messages" id="chatMessages">
-            <!-- Messages injected by JS -->
-          </div>
-
-          <!-- Chat input area -->
-          <div class="chat__input-wrap">
-            <div class="chat__input-row">
-              <textarea
-                class="chat__input"
-                id="chatInput"
-                placeholder="Describe your legal situation..."
-                rows="1"
-              ></textarea>
-              <button class="chat__send-btn" id="chatSendBtn" aria-label="Send message">
-                <!-- Arrow SVG icon -->
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-            </div>
-            <span class="chat__input-hint">Press Enter to send · Shift+Enter for new line</span>
-          </div>
+        <div class="chat observe-fade" id="chatContainer" style="padding: 0; background: transparent; border: none; box-shadow: none;">
+          <iframe
+            src="https://www.chatbase.co/chatbot-iframe/iSVXxBl_fnUcSpTjoUNHH"
+            width="100%"
+            style="height: 100%; min-height: 620px; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);"
+            frameborder="0"
+          ></iframe>
         </div>
       </div>
     </div>
@@ -248,17 +245,17 @@
       <span class="section__label observe-fade">// Client Outcomes</span>
       <h2 class="section__headline observe-fade">Results That Speak</h2>
 
-      <div class="results-stats observe-fade">
+      <div class="results-stats observe-fade" id="resultsStats">
         <div class="results-stat">
-          <span class="results-stat__number">$47M</span>
+          <span class="results-stat__number"><span class="stat-arrow">↑</span>$<span class="counter" data-target="47">0</span>M</span>
           <span class="results-stat__label">Recovered for injury clients since 2020</span>
         </div>
         <div class="results-stat">
-          <span class="results-stat__number">2,847</span>
+          <span class="results-stat__number"><span class="stat-arrow">↑</span><span class="counter" data-target="2847">0</span></span>
           <span class="results-stat__label">Cases successfully resolved</span>
         </div>
         <div class="results-stat">
-          <span class="results-stat__number">97%</span>
+          <span class="results-stat__number"><span class="stat-arrow">↑</span><span class="counter" data-target="97">0</span>%</span>
           <span class="results-stat__label">Client satisfaction rate</span>
         </div>
       </div>
